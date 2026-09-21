@@ -153,7 +153,7 @@ FROM
 GROUP BY
     category
 ORDER BY
-    max(price) - min(price) DESC;
+    재고합계 DESC;
 
 -- Q13. 2권 이상 계약된 출판사 찾기
 SELECT
@@ -163,6 +163,7 @@ FROM
     book
 GROUP BY
     publisher
+HAVING count(*) >= 2
 ORDER BY
     count(*) DESC;
 
@@ -175,7 +176,7 @@ FROM
 GROUP BY
     category
 ORDER BY
-    AVG(price) DESC;
+    평균정가 DESC;
 
 -- Q15. 재고가 확보된 도서만 대상으로 한 분야별 평균 재고 분석
 SELECT
@@ -188,7 +189,7 @@ WHERE
 GROUP BY
     category
 HAVING
-    AVG(stock) >= 20
+    평균재고 >= 20
 ORDER BY
     category;
 
@@ -209,17 +210,13 @@ SELECT
         WHEN price < 15000 THEN '저가'
         WHEN price <= 25000 THEN '중가'
         ELSE '고가'
-    END AS '가격대',
+    END AS 가격대,
     count(*) AS 도서수,
     round(avg(stock)) AS 평균재고
 FROM
     book
 GROUP BY
-    CASE
-        WHEN price < 15000 THEN '저가'
-        WHEN price <= 25000 THEN '중가'
-        ELSE '고가'
-    END
+    가격대
 ORDER BY
     count(*) DESC;
 
